@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.example.dokumentasi_lapangan"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = "30.016248370"
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
