@@ -51,6 +51,13 @@ class DokumentasiProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Menambahkan [foto] yang sudah ada (misalnya dari pratinjau kamera)
+  /// ke awal galeri.
+  void tambahFoto(FotoDokumentasi foto) {
+    _daftarFoto.insert(0, foto);
+    notifyListeners();
+  }
+
   /// Menghapus beberapa foto sekaligus berdasarkan kumpulan [ids].
   void hapusBanyak(Set<String> ids) {
     if (ids.isEmpty) return;

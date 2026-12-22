@@ -7,6 +7,7 @@ import '../utils/izin_perangkat.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/foto_card.dart';
 import 'detail_foto_screen.dart';
+import 'kamera_preview_screen.dart';
 
 /// Pilihan urutan tampilan foto di galeri.
 enum _UrutanFoto { terbaru, terlama, judulAZ, judulZA }
@@ -271,6 +272,12 @@ class _GaleriScreenState extends State<GaleriScreen> {
     );
   }
 
+  void _bukaPratinjauKamera(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const KameraPreviewScreen()),
+    );
+  }
+
   Future<bool> _konfirmasiHapus(
     BuildContext context,
     FotoDokumentasi foto,
@@ -337,6 +344,14 @@ class _GaleriScreenState extends State<GaleriScreen> {
               onTap: () {
                 Navigator.of(sheetContext).pop();
                 _tambahFoto(context, dariKamera: true);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.camera),
+              title: const Text('Pratinjau Kamera Langsung'),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                _bukaPratinjauKamera(context);
               },
             ),
             ListTile(
