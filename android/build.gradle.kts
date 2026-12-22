@@ -15,6 +15,24 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// Workaround: AGP 9.3.1 CommentDetector calls Java 21 List.removeLast()
+// inside JavaDocParser, which throws NoSuchMethodError on JDK 17.
+subprojects {
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.api.dsl.LibraryExtension> {
+            lint {
+                disable += listOf("EasterEgg", "StopShip")
+            }
+        }
+    }
+    plugins.withId("com.android.application") {
+        extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
+            lint {
+                disable += listOf("EasterEgg", "StopShip")
+            }
+        }
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }
